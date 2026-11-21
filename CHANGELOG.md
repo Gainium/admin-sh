@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.5] - 2026-11-21
+
+### Security
+
+- Updated the request body parser (body-parser 1.20.9) and query-string parser (qs 6.16.2) dependencies to their patched releases; no behaviour change
+
 ## [1.4.4] - 2026-11-06
 
 ### Added
