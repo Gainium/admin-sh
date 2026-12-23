@@ -19,7 +19,7 @@ import { logger } from './logger'
 // on its own. Kept as one string so the UI, the error messages, and the
 // runbook stay in lockstep.
 export const MANUAL_FALLBACK =
-  'docker compose pull admin-sh && docker compose up -d --force-recreate admin-sh'
+  'git pull && docker compose pull && docker compose up -d'
 
 // If the helper never writes an outcome (e.g. it failed to start, or the
 // daemon died), an `in_progress` record older than this is treated as a

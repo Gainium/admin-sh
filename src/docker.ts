@@ -93,6 +93,17 @@ async function findContainer(idOrService: string): Promise<ServiceContainer> {
   return hit
 }
 
+/** Value of one env var in a project service's container, or null. */
+export async function getServiceEnv(
+  service: string,
+  name: string,
+): Promise<string | null> {
+  const { id } = await findContainer(service)
+  const { Config } = await getDocker().getContainer(id).inspect()
+  const entry = Config.Env?.find((e) => e.startsWith(`${name}=`))
+  return entry?.slice(name.length + 1) || null
+}
+
 export class HttpError extends Error {
   constructor(
     public readonly status: number,

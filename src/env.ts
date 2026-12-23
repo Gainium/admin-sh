@@ -26,6 +26,9 @@ const workspaceDir = path.dirname(versionsEnvPath)
 export const env = {
   port: Number(optional('PORT', '7507')),
   jwtSecret: required('JWT_SECRET'),
+  // Where to ask whether a session is still active. Unset = look the port up
+  // on the project's `api` container (see apiSession.ts).
+  apiUrl: process.env.GAINIUM_API_URL || undefined,
   redis: {
     host: optional('REDIS_HOST', 'redis'),
     port: Number(optional('REDIS_PORT', '6379')),

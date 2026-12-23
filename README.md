@@ -10,7 +10,9 @@ Backed by `/var/run/docker.sock` via dockerode. Only ever touches containers lab
 
 ## API surface
 
-All routes (except `/health`) require a `Bearer` JWT signed with the same `JWT_SECRET` the main app uses — the dashboard simply forwards the user's existing token.
+All routes (except `/health`) require a `Bearer` JWT signed with the same `JWT_SECRET` the main app uses — the dashboard simply forwards the user's existing token. Admin Center sessions follow the main app.
+
+While the api is down, sessions it confirmed in the last 10 minutes keep working, so a stopped api can be started from the Admin Center. Any other request gets a `503` until the api answers again; start it from the docker-sh directory with `docker compose start api`.
 
 | Method | Path | Description |
 |---|---|---|
@@ -29,6 +31,7 @@ All routes (except `/health`) require a `Bearer` JWT signed with the same `JWT_S
 | Var | Required | Default | Description |
 |---|---|---|---|
 | `JWT_SECRET` | yes | — | Shared with the main app. |
+| `GAINIUM_API_URL` | no | port of the project's `api` container, else `http://api:7503` | Where admin-sh checks sessions. docker-sh sets it. |
 | `REDIS_HOST` | no | `redis` | |
 | `REDIS_PORT` | no | `6379` | |
 | `REDIS_PASSWORD` | no | — | |
