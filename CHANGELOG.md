@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.6] - 2026-12-23
+
+### Changed
+
+- Admin Center sessions follow the main app. If the api is down, recently used sessions can still start it.
+
 ## [1.4.5] - 2026-11-21
 
 ### Security
