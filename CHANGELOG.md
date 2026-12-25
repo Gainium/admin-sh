@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.7] - 2026-12-25
+
+### Fixed
+
+- Updating Admin itself from Admin → Services installs the version you chose. Before, it restarted on the version set in `docker-compose.yml`. Version 1.4.6 and older cannot update themselves this way: run `git pull && docker compose pull && docker compose up -d` once in the docker-sh directory, and the button works from then on.
+
 ## [1.4.6] - 2026-12-23
 
 ### Changed
