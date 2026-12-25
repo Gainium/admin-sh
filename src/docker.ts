@@ -325,6 +325,8 @@ export async function spawnRecreateHelper(opts: {
   composeProject: string
   composeDirHostPath: string
   targetTag: string
+  /** Variable the compose file reads this service's image tag from. */
+  versionVar: string
   statusFileName: string
   logFileName: string
 }): Promise<{ helperId: string }> {
@@ -364,7 +366,8 @@ export async function spawnRecreateHelper(opts: {
   const helper = await getDocker().createContainer({
     Image: opts.helperImage,
     // Use the host's compose project dir as both the bind mount and the
-    // working directory so any `.env` / `.versions.env` files resolve.
+    // working directory so its `.env` resolves. Compose does not load
+    // `.versions.env`, so the target tag is passed in Env below.
     WorkingDir: opts.composeDirHostPath,
     Cmd: ['sh', '-c', script],
     HostConfig: {
@@ -374,7 +377,10 @@ export async function spawnRecreateHelper(opts: {
         `${opts.composeDirHostPath}:${opts.composeDirHostPath}`,
       ],
     },
-    Env: [`COMPOSE_PROJECT_NAME=${opts.composeProject}`],
+    Env: [
+      `COMPOSE_PROJECT_NAME=${opts.composeProject}`,
+      `${opts.versionVar}=${opts.targetTag}`,
+    ],
     Labels: {
       // Tag the helper so the operator (and future debugging) can grep it
       // out of `docker ps -a`. Not strictly required.

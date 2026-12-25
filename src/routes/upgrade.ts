@@ -142,6 +142,7 @@ async function launchSelfUpgradeHelper(
     composeProject: env.composeProject,
     composeDirHostPath: env.composeDirHostPath as string,
     targetTag,
+    versionVar: SERVICE_TO_VERSION_VAR[ADMIN_SH_SERVICE],
     statusFileName: statusFileName(),
     logFileName: logFileName(),
   })
